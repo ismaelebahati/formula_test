@@ -12,7 +12,8 @@ using namespace std;
 #define naverage 3 // tengo basso perche' altrimenti si comporta strano con maxerror 
 #define maxerror 1e-4
 double den(ll i){
-   return log((double) i) / powl((double) i, (double) 2);
+   // metto termine i-esimo della somma che voglio testare
+   return 1 / powl((double) i, (double) 4);
    return ((i & 1LL) ? -1 : 1) / ((double) (2 * i + 1) * (2 * i + 1));
    return 1 / powl((double) 2, (double) i);
 }
@@ -30,8 +31,8 @@ int main(){
    double bestdist = 1;
    map<array<ll, 2>, bool> done;
    vector<double> errors(naverage, maxerror);
-   for (ll n = 1; n < 1000; n++){
-      for (ll m = 1; m < 1000; m++){
+   for (ll n = 1; n < 100; n++){
+      for (ll m = 1; m < 100; m++){
          if (done[{n / gcd(n, m), m / gcd(n, m)}]){
             continue;
          }
